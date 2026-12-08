@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Movie List</title>
+</head>
+<body>
+
+    <h1>🎬 My Movie Collection</h1>
+
+    <a href="{% url 'add_movie' %}">
+        <button>Add Movie</button>
+    </a>
+
+    <hr>
+
+    {% for movie in movies %}
+
+        <h2>{{ movie.name }}</h2>
+
+        {% if movie.poster %}
+            <img src="{{ movie.poster.url }}"
+                 width="200"
+                 alt="{{ movie.name }} poster">
+        {% endif %}
+
+        <p>Release Year: {{ movie.release_year }}</p>
+        <p>Genre: {{ movie.genre }}</p>
+        <p>Description: {{ movie.description }}</p>
+
+        <a href="{% url 'delete_movie' movie.id %}">
+            Delete Movie
+        </a>
+
+        <hr>
+
+    {% empty %}
+        <p>No movies added yet!</p>
+    {% endfor %}
+
+</body>
+</html>
